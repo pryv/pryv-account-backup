@@ -175,6 +175,11 @@ password, and for the one-time code when the target account has multi-factor aut
     only reach a backup through an incremental run, not through the first one.
 - **Verification state is never restored.** Whether an address is verified is decided by the
   target platform; the backup's status of each address is printed for the record.
+- **The target's limits apply.** Everything is written through the API, so from open-pryv.io
+  2.0.0-rc.100 the target's size limits (an event's `content` 10 MiB, `clientData` and `description`
+  64 KiB each, 100 files per event, by default) and, when its operator sets them, its account quotas
+  (`quota-exceeded`) refuse what is larger. Refused items are reported; for a backup holding larger
+  ones, ask the operator to raise the limit for the time of the restore.
 - **Refusals are reported.** At the end the script prints, per resource, how many calls succeeded,
   were refused or were skipped, with the first refusals and their reasons, and **exits non-zero**
   when the target refused anything. The full answers stay in the `res_<resource>.log` files written
