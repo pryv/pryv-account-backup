@@ -53,6 +53,13 @@
   },
   "overrides": {
     "diff": "^9.0.0",
-    "serialize-javascript": "^7.1.4"
+    "serialize-javascript": "^7.1.4",
+    "mocha": {
+      "glob": "^14.0.6"
+    },
+    "globby": {
+      "glob": "^14.0.6"
+    },
+    "minimatch@>=7.0.0 <11.0.10": "^11.0.10"
   }
 }

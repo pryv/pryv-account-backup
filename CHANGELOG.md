@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Dev tooling only: root `overrides` pin `glob` to `^14.0.6` (per parent: `mocha`, `globby` under
+  `source-licenser`) and `minimatch` 7.x to 11.0.9 to `^11.0.10`, closing the 6 moderate dev-only
+  advisories on `glob` and `minimatch`. `npm audit`: 0. Nothing shipped changes.
+
 ## 0.10.1 - 2026-12-11
 
 - Security: the `pryv` library dependency moves from 3.20.0 to 3.24.0 (`^3.24.0`). `pryv` 3.22.0 fixed
