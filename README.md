@@ -68,7 +68,7 @@ The package is git-clone-distributed, **not on the npm registry**. Pin to a tag 
 ```json
 {
   "dependencies": {
-    "pryv-account-backup": "github:pryv/pryv-account-backup#v0.10.0"
+    "pryv-account-backup": "github:pryv/pryv-account-backup#v0.10.1"
   }
 }
 ```

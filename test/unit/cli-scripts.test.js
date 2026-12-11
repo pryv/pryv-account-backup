@@ -166,6 +166,27 @@ describe('[CLIS] CLI scripts in a child process', function () {
     count(out, 'Failed in process with error').should.equal(1);
   });
 
+  it('[CLS8] backup: a username that cannot be placed in an apiEndpoint fails with a message, once', async function () {
+    const { code, out } = await runScript(['scripts/start-backup.js'], backupAnswers('any', 'bob@127.0.0.2'));
+    code.should.equal(1);
+    out.should.containEql('Invalid username');
+    count(out, 'Failed in process with error').should.equal(1);
+    out.should.not.containEql('Starting Backup');
+    out.should.not.containEql('Unhandled');
+  });
+
+  it('[CLS9] restore: a username that cannot be placed in an apiEndpoint fails with a message', async function () {
+    const { code, out } = await runScript(['scripts/start-restore.js', restoreDir], [
+      ['Service info URL:', url],
+      ['Username :', 'bob/../alice'],
+      ['Password :', 'any']
+    ]);
+    code.should.equal(1);
+    out.should.containEql('Invalid username');
+    count(out, 'Failed in process with error').should.equal(1);
+    out.should.not.containEql('starting restore');
+  });
+
   it('[CLS4] backup: the MFA step is reached and, without a terminal, fails clearly', async function () {
     const { code, out } = await runScript(['scripts/start-backup.js'], backupAnswers(PASSWORD));
     code.should.not.equal(0);

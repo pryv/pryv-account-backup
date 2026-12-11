@@ -79,7 +79,14 @@ async.series([
       });
   },
   function askOverwriteEvents (done) {
-    const apiEndpoint = pryv.Service.buildAPIEndpoint(context.info, context.username);
+    // A username that cannot be placed in an apiEndpoint (white space, `/`,
+    // `.`, `@`, ...) throws here; reported like any other failure.
+    let apiEndpoint;
+    try {
+      apiEndpoint = pryv.Service.buildAPIEndpoint(context.info, context.username);
+    } catch (err) {
+      return done(err);
+    }
     context.backupDirectory = new BackupDirectory(apiEndpoint);
     if (context.backupDirectory.hasEventsData()) {
       readP({

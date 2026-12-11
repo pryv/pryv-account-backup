@@ -1,6 +1,6 @@
 {
   "name": "@pryv/account-backup",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "private": false,
   "description": "Backup your Pryv account",
   "keywords": [
@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "async": "^3.2.6",
-    "pryv": "^3.20.0",
+    "pryv": "^3.24.0",
     "read": "^5.0.1"
   },
   "devDependencies": {

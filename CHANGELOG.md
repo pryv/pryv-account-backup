@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.10.1 - 2026-12-11
+
+- Security: the `pryv` library dependency moves from 3.20.0 to 3.24.0 (`^3.24.0`). `pryv` 3.22.0 fixed
+  how an API endpoint is read: an endpoint holding an `@` after its host (in the path, query or
+  fragment) made the library call another host than the one the endpoint names, with the token;
+  and `Service.buildAPIEndpoint`, which the sign-in and the backup folder name use, accepted a
+  username that could move the endpoint, and the password sent to it, to another host or path. A
+  username is now letters, digits and `-` only, and an ambiguous endpoint is refused. No change in
+  how the tool is used; `pryv` 3.21 to 3.24 are otherwise additive for what it calls.
+- CLI: `scripts/start-backup.js` with a username that cannot be placed in an API endpoint (white
+  space, `/`, `.`, `@`, ...) now stops with `Invalid username` and exit code 1, before the sign-in;
+  with the stricter library it would otherwise end on an unhandled error. The restore script
+  already reported it through its sign-in step.
+
 ## 0.10.0 - 2026-11-27
 
 - Sign-in: an account with multi-factor authentication active can be backed up and restored.
